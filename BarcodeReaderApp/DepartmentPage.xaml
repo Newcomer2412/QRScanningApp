@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BarcodeReaderApp.DepartmentPage"
+             Title="부서 및 팀원 관리">
+
+    <Grid RowDefinitions="*, *" Padding="15" RowSpacing="15">
+
+        <Border Grid.Row="0" Stroke="LightGray" StrokeThickness="1" Padding="10">
+            <Grid RowDefinitions="Auto, Auto, *">
+                <Label Grid.Row="0" Text="🏢 부서 관리" FontSize="18" FontAttributes="Bold" Margin="0,0,0,10"/>
+                <Grid Grid.Row="1" ColumnDefinitions="*, Auto" Margin="0,0,0,10" ColumnSpacing="10">
+                    <Entry x:Name="txtNewDept" Grid.Column="0" Placeholder="새 부서명 입력"/>
+                    <Button Grid.Column="1" Text="추가" BackgroundColor="#4CAF50" TextColor="White" Clicked="BtnAddDept_Click"/>
+                </Grid>
+                <CollectionView x:Name="lstDepartments" Grid.Row="2">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*, Auto" Padding="5,10">
+                                <Label Grid.Column="0" Text="{Binding Name}" FontSize="16" VerticalOptions="Center"/>
+                                <Button Grid.Column="1" Text="삭제" BackgroundColor="#FF5252" TextColor="White" HeightRequest="35" CommandParameter="{Binding .}" Clicked="BtnDeleteDept_Click"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Stroke="LightGray" StrokeThickness="1" Padding="10">
+            <Grid RowDefinitions="Auto, Auto, Auto, *">
+                <Label Grid.Row="0" Text="👤 소속 팀원 관리" FontSize="18" FontAttributes="Bold" Margin="0,0,0,10"/>
+
+                <Picker x:Name="pckManageDept" Grid.Row="1" Title="관리할 부서를 먼저 선택하세요" Margin="0,0,0,10" SelectedIndexChanged="PckManageDept_SelectedIndexChanged"/>
+
+                <Grid Grid.Row="2" ColumnDefinitions="*, Auto" Margin="0,0,0,10" ColumnSpacing="10">
+                    <Entry x:Name="txtNewMember" Grid.Column="0" Placeholder="새 팀원 이름" IsEnabled="False"/>
+                    <Button x:Name="btnAddMember" Grid.Column="1" Text="추가" BackgroundColor="#2196F3" TextColor="White" IsEnabled="False" Clicked="BtnAddMember_Click"/>
+                </Grid>
+
+                <CollectionView x:Name="lstMembers" Grid.Row="3">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*, Auto" Padding="5,10">
+                                <Label Grid.Column="0" Text="{Binding MemberName}" FontSize="16" VerticalOptions="Center"/>
+                                <Button Grid.Column="1" Text="삭제" BackgroundColor="#FF5252" TextColor="White" HeightRequest="35" CommandParameter="{Binding .}" Clicked="BtnDeleteMember_Click"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

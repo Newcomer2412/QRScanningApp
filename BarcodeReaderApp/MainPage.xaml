@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BarcodeReaderApp.MainPage" 
+             Title="비품 실사 홈">
+
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+        <Label Text="사내 비품 실사 시스템" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,0,0,30"/>
+
+        <Border Background="#F5F5F5" Padding="20">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="10">
+                <Label Text="이번 실사 명칭(기간)을 입력하세요" FontSize="16" TextColor="Gray" HorizontalOptions="Center"/>
+                <Entry x:Name="txtAuditPeriod" Text="2026-H1" FontSize="24" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Button Text="1. 자재 대장 업데이트 (CSV)" BackgroundColor="#607D8B" TextColor="White" FontSize="16" HeightRequest="50" Margin="0,10,0,0" Clicked="BtnImportMaster_Clicked"/>
+
+        <Button Text="2. 바코드 스캔 시작" BackgroundColor="#2196F3" TextColor="White" FontSize="18" HeightRequest="60" Clicked="BtnGoToScan_Click"/>
+
+        <Button Text="3. 실사 데이터 내보내기" BackgroundColor="#4CAF50" TextColor="White" FontSize="16" HeightRequest="50" Clicked="BtnExportResult_Clicked"/>
+
+        <Button Text="부서 및 팀원 관리" BackgroundColor="#9E9E9E" TextColor="White" FontSize="16" HeightRequest="50" Margin="0,20,0,0" Clicked="BtnGoToDepartment_Click"/>
+    </VerticalStackLayout>
+</ContentPage>

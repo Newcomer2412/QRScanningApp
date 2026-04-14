@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BarcodeReaderApp.ScanPage"
+             Title="바코드 스캔">
+
+    <Grid Padding="15">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="Background_Tapped" />
+        </Grid.GestureRecognizers>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <!--<Entry x:Name="txtBarcode" 
+                   HeightRequest="45"
+                   Opacity="0.01" 
+                   TextChanged="TxtBarcode_TextChanged" 
+                   IsSpellCheckEnabled="False"
+                   IsTextPredictionEnabled="False" />-->
+
+            <Entry x:Name="txtBarcode"
+       IsVisible="True"
+       InputTransparent="False"
+       WidthRequest="1"
+       HeightRequest="1"
+       Opacity="0.01"
+       HorizontalOptions="Start"
+       VerticalOptions="Start"
+       TextChanged="TxtBarcode_TextChanged"
+       IsSpellCheckEnabled="False"
+       IsTextPredictionEnabled="False" />
+
+            <Border Background="#E3F2FD" Padding="10" StrokeThickness="0" StrokeShape="RoundRectangle 5" InputTransparent="True">
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="현재 실사기간:" FontSize="16" TextColor="Gray" VerticalOptions="Center"/>
+                    <Label x:Name="lblCurrentPeriod" Text="2026-H1" FontSize="18" FontAttributes="Bold" TextColor="#1565C0" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,0,0,10">
+            <Picker x:Name="pckDepartment" Grid.Column="0" Title="1. 부서 선택" FontSize="16" SelectedIndexChanged="PckDepartment_SelectedIndexChanged"/>
+            <Picker x:Name="pckTeamMember" Grid.Column="1" Title="2. 팀원 선택" FontSize="16" IsEnabled="False" SelectedIndexChanged="PckTeamMember_SelectedIndexChanged"/>
+        </Grid>
+
+        <Label x:Name="lblStatus" Grid.Row="2" Text="부서와 팀원을 선택한 후 스캐너 방아쇠를 당기세요." FontSize="14" FontAttributes="Bold" TextColor="Gray" HorizontalOptions="Center" Margin="0,0,0,5"/>
+
+        <Button Grid.Row="3" Text="키보드로 수동 바코드 입력" BackgroundColor="#2196F3" TextColor="White" Clicked="BtnManualRegister_Click" HeightRequest="45" Margin="0,0,0,5" CornerRadius="5"/>
+
+        <Border Grid.Row="4" Margin="0,0,0,10" Padding="15" Background="#F8F9FA" StrokeThickness="1" Stroke="#E0E0E0" StrokeShape="RoundRectangle 10">
+            <Label x:Name="lblHugeBarcode" Text="READY" FontSize="40" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#333333"/>
+        </Border>
+
+        <CollectionView Grid.Row="5" x:Name="lstData" SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="Auto, Auto, *, Auto" Padding="10,12" ColumnSpacing="10">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="Transparent" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#E3F2FD" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border Grid.Column="0" Background="#E0E0E0" StrokeThickness="0" StrokeShape="RoundRectangle 5" Padding="5,2" VerticalOptions="Center">
+                            <Label Text="{Binding Department}" FontSize="12" TextColor="Black"/>
+                        </Border>
+                        <Border Grid.Column="1" Background="#FFF9C4" StrokeThickness="0" StrokeShape="RoundRectangle 5" Padding="5,2" VerticalOptions="Center">
+                            <Label Text="{Binding TeamMemberName}" FontSize="12" TextColor="Black" FontAttributes="Bold"/>
+                        </Border>
+                        <Label Grid.Column="2" Text="{Binding BarcodeCode}" FontSize="18" VerticalOptions="Center" FontAttributes="Bold" TextColor="Black"/>
+                        <Label Grid.Column="3" Text="{Binding ScanDateTime, StringFormat='{0:HH:mm}'}" FontSize="12" TextColor="Gray" VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="6" Margin="0,10,0,10" HeightRequest="60" VerticalOptions="End">
+            <Button Text="🗑️ 선택한 스캔 항목 삭제" 
+                    BackgroundColor="#FF5252" 
+                    TextColor="White" 
+                    FontSize="18" 
+                    FontAttributes="Bold" 
+                    Clicked="BtnDelete_Click" 
+                    CornerRadius="8" 
+                    VerticalOptions="Fill"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>
